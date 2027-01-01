@@ -6,6 +6,16 @@
   "endOfLine": "lf",
   "htmlWhitespaceSensitivity": "css",
   "jsxSingleQuote": false,
+  "overrides": [
+    {
+      "files": ["**/*.{yaml,yml}"],
+      "options": {
+        "plugins": ["./src/index.ts"],
+        "yamlSpacesWithinBraces": true,
+        "yamlSpacesWithinBrackets": true
+      }
+    }
+  ],
   "printWidth": 80,
   "proseWrap": "preserve",
   "quoteProps": "as-needed",
