@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 interface YamlPoint {
+  column: number
   line: number
   offset: number
 }
