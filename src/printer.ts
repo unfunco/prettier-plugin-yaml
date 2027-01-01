@@ -9,6 +9,7 @@ import { mapNodeContents } from './doc.ts'
 import { printBlockScalar } from './print/block-scalar.ts'
 import { printComment } from './print/comment.ts'
 import { printFlowCollection } from './print/flow-collection.ts'
+import { printIgnored } from './print/ignored.ts'
 import { alignMappingItems, printMappingItem } from './print/mapping-item.ts'
 import { printSequenceItem } from './print/sequence-item.ts'
 
@@ -28,6 +29,10 @@ export const printer: Printer<YamlNode> = {
   print(path, options, print, args) {
     const doc = yamlPrinter.print(path, options, print, args)
     const { node } = path
+
+    if (node.leadingComments?.at(-1)?.value?.trim() === 'prettier-ignore') {
+      return printIgnored(doc, path)
+    }
 
     switch (node.type) {
       case 'blockFolded':

@@ -129,7 +129,12 @@ function getLayout(
   const unindentsValue =
     isBlockItem &&
     !options.yamlIndentSequenceValue &&
-    valueContent?.type === 'sequence'
+    valueContent?.type === 'sequence' &&
+    // A leading comment puts the tag or anchor on its own indented line.
+    !(
+      valueContent.leadingComments?.length &&
+      (valueContent.tag ?? valueContent.anchor)
+    )
   const alignment =
     isBlockItem && isFlowScalar(getContent(key))
       ? getAlignment(options.yamlAlignValuesProperties, valueContent)
