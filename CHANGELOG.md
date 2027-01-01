@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/unfunco/prettier-plugin-yaml/compare/v0.4.3...v0.4.4) (2027-01-01)
+
+
+### ⚙️ Continuous integration
+
+* Standardise Dependabot configuration ([#158](https://github.com/unfunco/prettier-plugin-yaml/issues/158)) ([9d3608d](https://github.com/unfunco/prettier-plugin-yaml/commit/9d3608d6db8eab135a4e526c04815986bb9a96c5))
+
 ## [0.4.3](https://github.com/unfunco/prettier-plugin-yaml/compare/v0.4.2...v0.4.3) (2027-01-01)
 
 
