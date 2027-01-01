@@ -5,16 +5,58 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import prettier from 'prettier'
+import { parseAllDocuments } from 'yaml'
 
 import plugin from '../src/index.ts'
 
+function parseDocuments(text: string): unknown[] {
+  return parseAllDocuments(text, { intAsBigInt: true }).map((document) => {
+    assert.ifError(document.errors[0])
+    // Keep non-string keys distinct, including sequences used as mapping keys.
+    const value: unknown = document.toJS({ mapAsMap: true })
+    return value
+  })
+}
+
 async function format(text: string, options: Record<string, unknown> = {}) {
-  return prettier.format(text, {
+  const formatted = await prettier.format(text, {
     parser: 'yaml',
     plugins: [plugin],
     ...options,
   })
+
+  assert.deepEqual(parseDocuments(formatted), parseDocuments(text))
+  return formatted
 }
+
+describe('YAML semantics', () => {
+  it('preserves document boundaries, aliases and scalar types across layout changes', async () => {
+    const input = `\
+defaults: &defaults
+  enabled: true
+  count: 9007199254740993
+jobs:
+  - settings: *defaults
+    script: |-
+      echo one
+        echo two
+---
+labels: ["true", "01", null]
+notes: >-
+  folded
+  text
+`
+    const options = {
+      yamlAlignValuesProperties: 'on_value',
+      yamlBlockMappingOnNewLine: true,
+      yamlSpaceBeforeColon: true,
+    }
+
+    const formatted = await format(input, options)
+    assert.notEqual(formatted, input)
+    assert.equal(await format(formatted, options), formatted)
+  })
+})
 
 describe('yamlAlignValuesProperties', () => {
   it('does not align properties by default', async () => {
