@@ -45,3 +45,9 @@ jobs:
       run: |
         npm install --ignore-scripts --no-save prettier@3.0.0
         npm run test
+    - name: Setup Node.js 24
+      uses: actions/setup-node@v7.2.0
+      with:
+        node-version: '24'
+    - name: Test the npm package on Node.js 24
+      run: bash test/package.sh
