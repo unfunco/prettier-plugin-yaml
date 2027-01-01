@@ -3,28 +3,31 @@
 [![CI](https://github.com/unfunco/prettier-plugin-yaml/actions/workflows/ci.yaml/badge.svg)](https://github.com/unfunco/prettier-plugin-yaml/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 
-`@unfunco/prettier-plugin-yaml` keeps YAML sequences level with their parent
-key. By default, Prettier indents the list:
+`@unfunco/prettier-plugin-yaml` gives you more control over how Prettier
+formats YAML. You can align colons or values, keep existing line breaks,
+choose how to indent sequences and adjust the spacing in comments and around
+colons, braces and brackets.
+
+With Prettier alone:
 
 <!-- prettier-ignore -->
 ```yaml
-permissions:
-  - read
-  - write
+#service
+name: api
+replicas: 3
+ports: [80, 443]
 ```
 
-With the plugin:
+With `yamlAlignValuesProperties` set to `on_colon` and
+`yamlLineCommentAddSpaceOnReformat` enabled, the plugin produces:
 
 <!-- prettier-ignore -->
 ```yaml
-permissions:
-- read
-- write
+# service
+name    : api
+replicas: 3
+ports   : [ 80, 443 ]
 ```
-
-You can also align colons or values, preserve line breaks and control the
-spacing in comments and around colons, braces and brackets. The plugin uses
-Prettier's built-in YAML parser.
 
 ## Getting started
 

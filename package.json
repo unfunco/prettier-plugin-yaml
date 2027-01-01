@@ -7,7 +7,7 @@
   "bugs": {
     "url": "https://github.com/unfunco/prettier-plugin-yaml/issues"
   },
-  "description": "Prettier plugin for YAML with unindented sequences, configurable indentation, mapping alignment, line breaks and spacing.",
+  "description": "Customise YAML formatting in Prettier with options for alignment, line breaks, spacing, comments and indentation.",
   "devDependencies": {
     "@types/node": "24.19.2",
     "oxlint": "1.100.0",
@@ -31,12 +31,15 @@
   ],
   "homepage": "https://github.com/unfunco/prettier-plugin-yaml#readme",
   "keywords": [
+    "alignment",
+    "comments",
     "formatter",
     "formatting",
     "indentation",
+    "line-breaks",
     "prettier",
     "prettier-plugin",
-    "sequence",
+    "spacing",
     "yaml",
     "yaml-formatter",
     "yaml-indentation",
