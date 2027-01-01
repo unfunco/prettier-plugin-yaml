@@ -3,10 +3,28 @@
 [![CI](https://github.com/unfunco/prettier-plugin-yaml/actions/workflows/ci.yaml/badge.svg)](https://github.com/unfunco/prettier-plugin-yaml/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 
-Yet another YAML plugin for Prettier. It keeps sequences level with their parent
-key instead of indenting them, and adds options for alignment, line breaks,
-comments, and the spacing around colons, braces, and brackets. Prettier handles
-everything else as usual.
+`@unfunco/prettier-plugin-yaml` keeps YAML sequences level with their parent
+key. By default, Prettier indents the list:
+
+<!-- prettier-ignore -->
+```yaml
+permissions:
+  - read
+  - write
+```
+
+With the plugin:
+
+<!-- prettier-ignore -->
+```yaml
+permissions:
+- read
+- write
+```
+
+You can also align colons or values, preserve line breaks and control the
+spacing in comments and around colons, braces and brackets. The plugin uses
+Prettier's built-in YAML parser.
 
 ## Getting started
 
