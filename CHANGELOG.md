@@ -1,5 +1,54 @@
 # Changelog
 
+## [0.4.3](https://github.com/unfunco/prettier-plugin-yaml/compare/v0.4.2...v0.4.3) (2027-01-01)
+
+
+### 🐛 Bug fixes
+
+* Keep ignored YAML content aligned with its surrounding collection ([#151](https://github.com/unfunco/prettier-plugin-yaml/issues/151)) ([371278f](https://github.com/unfunco/prettier-plugin-yaml/commit/371278f3790a691748269d3f3958335dc992ec6a))
+* Preserve explicit YAML scalar indentation when moving collections ([#150](https://github.com/unfunco/prettier-plugin-yaml/issues/150)) ([135d16e](https://github.com/unfunco/prettier-plugin-yaml/commit/135d16eac75f68c7b1dc4e86f724d2ffd2f53412))
+* Preserve machine-readable YAML headers when spacing comments ([#152](https://github.com/unfunco/prettier-plugin-yaml/issues/152)) ([e3d57b9](https://github.com/unfunco/prettier-plugin-yaml/commit/e3d57b99cc8836f34081181c7ffda03bf2846654))
+
+
+### 🧪 Tests
+
+* Compare parsed YAML documents before and after formatting ([#153](https://github.com/unfunco/prettier-plugin-yaml/issues/153)) ([f318aaf](https://github.com/unfunco/prettier-plugin-yaml/commit/f318aaf0b5c6abab3b193622e1f0243f9f8a7583))
+
+
+### ⚙️ Continuous integration
+
+* Label PRs on pull_request instead of pull_request_target ([#134](https://github.com/unfunco/prettier-plugin-yaml/issues/134)) ([e601803](https://github.com/unfunco/prettier-plugin-yaml/commit/e6018030fe7a0bc99d31ae6106736dd34e161dd9))
+* Separate release and registry permissions and publish the tested tarball ([#156](https://github.com/unfunco/prettier-plugin-yaml/issues/156)) ([f1b7fc6](https://github.com/unfunco/prettier-plugin-yaml/commit/f1b7fc687f6226316b40c3fd84cb7d1f16ad7011))
+* Test the packed plugin as a Prettier consumer on Node.js 24 ([#155](https://github.com/unfunco/prettier-plugin-yaml/issues/155)) ([eeaffd1](https://github.com/unfunco/prettier-plugin-yaml/commit/eeaffd1bb34a4e20622efcac6d15c9d2d557cc81))
+
+
+### 🧹 Miscellaneous
+
+* Bump actions/setup-node from 7.1.0 to 7.2.0 ([#135](https://github.com/unfunco/prettier-plugin-yaml/issues/135)) ([8e23f41](https://github.com/unfunco/prettier-plugin-yaml/commit/8e23f41aa82e9059e4ac6e0de3b1a907af6ce20a))
+* Bump eslint from 10.14.0 to 10.15.0 ([#126](https://github.com/unfunco/prettier-plugin-yaml/issues/126)) ([1eb3e26](https://github.com/unfunco/prettier-plugin-yaml/commit/1eb3e26fa699e3dd1165b9ec1e6c5eaacc634ccb))
+* Bump eslint from 10.15.0 to 10.16.0 ([#132](https://github.com/unfunco/prettier-plugin-yaml/issues/132)) ([f64d629](https://github.com/unfunco/prettier-plugin-yaml/commit/f64d629bd9dcf5577113d1116b0ac909d61800ff))
+* Bump eslint from 10.16.0 to 10.17.0 ([#141](https://github.com/unfunco/prettier-plugin-yaml/issues/141)) ([7aaa31b](https://github.com/unfunco/prettier-plugin-yaml/commit/7aaa31b4bf86119b5864fdd95594be3669bf738f))
+* Bump eslint-config-prettier from 10.1.8 to 10.2.0 ([#131](https://github.com/unfunco/prettier-plugin-yaml/issues/131)) ([e7a17ff](https://github.com/unfunco/prettier-plugin-yaml/commit/e7a17ff5921e49b19f208d98217f835489d84adb))
+* Bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#140](https://github.com/unfunco/prettier-plugin-yaml/issues/140)) ([134aaf3](https://github.com/unfunco/prettier-plugin-yaml/commit/134aaf3776b5450226eb670aa113f9e4346c87c3))
+* Bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#144](https://github.com/unfunco/prettier-plugin-yaml/issues/144)) ([4a8b0c2](https://github.com/unfunco/prettier-plugin-yaml/commit/4a8b0c23559080117531d926960546d6ca120320))
+* Bump Node.js to 26.15.1 ([#139](https://github.com/unfunco/prettier-plugin-yaml/issues/139)) ([a2f0ccc](https://github.com/unfunco/prettier-plugin-yaml/commit/a2f0ccc70570e1782cd28365aef1dc1dc9c42c61))
+* Bump prettier from 3.10.1 to 3.10.2 ([#137](https://github.com/unfunco/prettier-plugin-yaml/issues/137)) ([7fe0d70](https://github.com/unfunco/prettier-plugin-yaml/commit/7fe0d70beaba30ea3f2a4a02131153cb61a5a6f4))
+* Bump prettier from 3.10.2 to 3.10.3 ([#143](https://github.com/unfunco/prettier-plugin-yaml/issues/143)) ([6763ab2](https://github.com/unfunco/prettier-plugin-yaml/commit/6763ab2a0eb5296906ee5d3d42a89164777ca9f3))
+* Bump prettier from 3.9.10 to 3.10.1 ([#128](https://github.com/unfunco/prettier-plugin-yaml/issues/128)) ([ab67fdb](https://github.com/unfunco/prettier-plugin-yaml/commit/ab67fdb50e6505593819fbb82530bdaa6783c408))
+* Bump typescript-eslint from 8.72.1 to 8.72.2 ([#124](https://github.com/unfunco/prettier-plugin-yaml/issues/124)) ([3857dd7](https://github.com/unfunco/prettier-plugin-yaml/commit/3857dd7f5165bf8062ace7777c254ccf6c4a2d3c))
+* Bump typescript-eslint from 8.72.2 to 8.73.0 ([#127](https://github.com/unfunco/prettier-plugin-yaml/issues/127)) ([a7a3738](https://github.com/unfunco/prettier-plugin-yaml/commit/a7a3738420a6ae949028259b090499fe3d00f863))
+* Bump typescript-eslint from 8.73.0 to 8.74.0 ([#130](https://github.com/unfunco/prettier-plugin-yaml/issues/130)) ([2dccba3](https://github.com/unfunco/prettier-plugin-yaml/commit/2dccba33d333cf3dc41a1977d1f4205b36f7129c))
+* Bump typescript-eslint from 8.74.0 to 8.75.0 ([#136](https://github.com/unfunco/prettier-plugin-yaml/issues/136)) ([62de0c1](https://github.com/unfunco/prettier-plugin-yaml/commit/62de0c13eeff81a804847f7359d93e2eddfb9863))
+* Bump typescript-eslint from 8.75.0 to 8.76.0 ([#142](https://github.com/unfunco/prettier-plugin-yaml/issues/142)) ([e5a9e17](https://github.com/unfunco/prettier-plugin-yaml/commit/e5a9e176fafe8ac2e5dce5b028044bec838d8a9c))
+* Bump typescript-eslint from 8.76.0 to 8.77.0 ([#145](https://github.com/unfunco/prettier-plugin-yaml/issues/145)) ([ceab95e](https://github.com/unfunco/prettier-plugin-yaml/commit/ceab95e43ab9b1d7ddd89d61dfba8fae5967f60d))
+* Improve the npm package description and keywords ([#154](https://github.com/unfunco/prettier-plugin-yaml/issues/154)) ([b133481](https://github.com/unfunco/prettier-plugin-yaml/commit/b133481a55012d8c9c5e06c63f262bd25e16feed))
+* Replace typescript-eslint with Oxlint ([#148](https://github.com/unfunco/prettier-plugin-yaml/issues/148)) ([babe444](https://github.com/unfunco/prettier-plugin-yaml/commit/babe444b8349087fd430d71fa09a82a64f12600f))
+* Simplify the README and format YAML with the plugin ([#149](https://github.com/unfunco/prettier-plugin-yaml/issues/149)) ([04d19dc](https://github.com/unfunco/prettier-plugin-yaml/commit/04d19dc6b4f074ed3c62fd9ecd439e7fcb2f35b1))
+* Standardise changelog emoji sections ([#129](https://github.com/unfunco/prettier-plugin-yaml/issues/129)) ([12463be](https://github.com/unfunco/prettier-plugin-yaml/commit/12463be813046494528df26364d4650099319b01))
+* Update cross-spawn and minimatch to resolve audit vulnerabilities ([#138](https://github.com/unfunco/prettier-plugin-yaml/issues/138)) ([0b7d96f](https://github.com/unfunco/prettier-plugin-yaml/commit/0b7d96f969556558fbcc8b2f3f2b6e6bedcede89))
+* Upgrade Node.js to v26.15.0 ([#133](https://github.com/unfunco/prettier-plugin-yaml/issues/133)) ([bed49b5](https://github.com/unfunco/prettier-plugin-yaml/commit/bed49b5b493fbb59dc91dab81961858c6af25464))
+* Upgrade unfunco/meta workflows to v0.4.2 ([#147](https://github.com/unfunco/prettier-plugin-yaml/issues/147)) ([9a17c5f](https://github.com/unfunco/prettier-plugin-yaml/commit/9a17c5fe713d658fbd9f0a62572078f6511c5476))
+
 ## [0.4.2](https://github.com/unfunco/prettier-plugin-yaml/compare/v0.4.1...v0.4.2) (2026-11-10)
 
 
