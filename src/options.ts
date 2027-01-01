@@ -55,7 +55,7 @@ declare module 'prettier' {
   // Prettier derives both `Options` (all optional) and `ParserOptions` (all
   // set, defaults included) from this interface. Module augmentation requires
   // a mergeable interface declaration.
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  // oxlint-disable-next-line typescript/no-empty-object-type
   interface RequiredOptions extends Required<YamlPluginOptions> {}
 }
 

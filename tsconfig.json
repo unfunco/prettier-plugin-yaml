@@ -19,5 +19,5 @@
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "eslint.config.js"]
+  "include": ["src", "test"]
 }
