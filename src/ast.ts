@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 interface YamlPoint {
+  column: number
   line: number
   offset: number
 }
@@ -12,6 +13,7 @@ export interface YamlNode {
   position: { start: YamlPoint; end: YamlPoint }
   anchor?: YamlNode | null
   children?: YamlNode[]
+  indent?: number | null
   leadingComments?: YamlNode[]
   tag?: YamlNode | null
   value?: string

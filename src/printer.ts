@@ -6,6 +6,7 @@ import { printers } from 'prettier/plugins/yaml'
 
 import type { YamlNode } from './ast.ts'
 import { mapNodeContents } from './doc.ts'
+import { printBlockScalar } from './print/block-scalar.ts'
 import { printComment } from './print/comment.ts'
 import { printFlowCollection } from './print/flow-collection.ts'
 import { alignMappingItems, printMappingItem } from './print/mapping-item.ts'
@@ -29,6 +30,11 @@ export const printer: Printer<YamlNode> = {
     const { node } = path
 
     switch (node.type) {
+      case 'blockFolded':
+      case 'blockLiteral':
+        return mapNodeContents(doc, (contents) =>
+          printBlockScalar(contents, path, options.originalText),
+        )
       case 'comment':
         return mapNodeContents(doc, (contents) =>
           printComment(contents, node, options),
