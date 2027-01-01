@@ -1389,6 +1389,56 @@ root:
   })
 })
 
+describe('prettier-ignore', () => {
+  for (const { name, input, expected, options } of [
+    {
+      name: 'keeps ignored sequence entries separate when removing indentation',
+      input: 'items:\n  # prettier-ignore\n  - one\n  - two\n',
+      expected: 'items:\n# prettier-ignore\n- one\n- two\n',
+    },
+    {
+      name: 'moves an ignored item without changing its internal spacing',
+      input:
+        'items:\n  - one\n  # prettier-ignore\n  - x:   1\n    y: [a,b]\n  - [c,d]\n',
+      expected:
+        'items:\n- one\n# prettier-ignore\n- x:   1\n  y: [a,b]\n- [ c, d ]\n',
+    },
+    {
+      name: 'preserves blank lines and scalar content in a nested ignored mapping',
+      input:
+        'items:\n  - # prettier-ignore\n    key: |2-\n      a  \n\n      b\n    next:   true\n',
+      expected:
+        'items:\n- # prettier-ignore\n  key: |2-\n    a  \n\n    b\n  next:   true\n',
+    },
+    {
+      name: 'can also add indentation to an ignored sequence',
+      input: 'items:\n# prettier-ignore\n- one\n- two\n',
+      expected: 'items:\n    # prettier-ignore\n    - one\n    - two\n',
+      options: { tabWidth: 4, yamlIndentSequenceValue: true },
+    },
+    {
+      name: 'keeps ignored scalar content relative to its key, not the indicator',
+      input:
+        'items:\n  - key:\n      # prettier-ignore\n      |2-\n      text\n',
+      expected:
+        'items:\n- key:\n      # prettier-ignore\n      |2-\n    text\n',
+      options: { tabWidth: 4 },
+    },
+  ]) {
+    it(name, async () => {
+      const formatted = await format(input, options)
+      assert.equal(formatted, expected)
+      assert.equal(await format(formatted, options), formatted)
+    })
+  }
+
+  it('keeps an ignored anchor below the key and above its sequence', async () => {
+    const input =
+      'items:\n  # prettier-ignore\n  &list\n  - one\n  - two\ncopy: *list\n'
+    assert.equal(await format(input), input)
+  })
+})
+
 describe('yamlIndentSequenceValue: false (default)', () => {
   it('unindents top-level sequence values', async () => {
     const formatted = await format(`
