@@ -969,6 +969,39 @@ root:
   })
 })
 
+describe('explicit block scalar indentation', () => {
+  for (const { name, input, expected, options } of [
+    {
+      name: 'keeps literal and folded text relative to the sequence marker',
+      input: 'items:\n  - |2-\n    hello\n  - >1\n   one\n   two\n',
+      expected: 'items:\n- |2-\n  hello\n- >1\n one\n two\n',
+    },
+    {
+      name: 'preserves extra spaces, blank lines, comments and keep chomping',
+      input: 'items:\n  - text: |2+ # note\n        one  \n\n      two\n\n',
+      expected: 'items:\n- text: |2+ # note\n      one  \n\n    two\n\n',
+    },
+    {
+      name: 'moves the scalar with a mapping placed below its sequence marker',
+      input: '- key: |2-\n    hello\n',
+      expected: '-\n    key: |2-\n      hello\n',
+      options: { tabWidth: 4, yamlBlockMappingOnNewLine: true },
+    },
+    {
+      name: 'retains the indicator when reindenting a sequence',
+      input: 'items:\n- |2-\n  hello\n',
+      expected: 'items:\n    - |2-\n      hello\n',
+      options: { tabWidth: 4, yamlIndentSequenceValue: true },
+    },
+  ]) {
+    it(name, async () => {
+      const formatted = await format(input, options)
+      assert.equal(formatted, expected)
+      assert.equal(await format(formatted, options), formatted)
+    })
+  }
+})
+
 describe('yamlKeepLineBreaks: true (default)', () => {
   it('preserves a source line break before a scalar mapping value', async () => {
     const formatted = await format(`
